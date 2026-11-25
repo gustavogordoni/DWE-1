@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo 6 - Listar, criar e excluir com fetch</title>
+    <style>
+        pre { background: #1e1e1e; color: #d4d4d4; padding: 12px; min-height: 120px; white-space: pre-wrap; }
+    </style>
+</head>
+
+<body>
+    <h1>Exemplo 6 - Listar, criar e excluir com fetch</h1>
+    <p>API de testes: JSONPlaceholder (simula a gravação, nada fica salvo de verdade).</p>
+
+    <button id="listar">Listar posts (GET)</button>
+    <button id="criar">Criar post (POST)</button>
+    <button id="excluir">Excluir post 1 (DELETE)</button>
+
+    <h4 id="status">Clique em um botão.</h4>
+    <pre id="saida"></pre>
+
+    <!-- Script no fim do body, como no exemplo 5 -->
+    <script>
+        const saida = document.querySelector("#saida");
+        const status = document.querySelector("#status");
+
+        // mostra na tela e também no Console
+        function mostrar(titulo, dados) {
+            status.textContent = titulo;
+            saida.textContent = JSON.stringify(dados, null, 2);
+            console.log(titulo, dados);
+        }
+
+        // GET: listando registros
+        async function listarPosts() {
+            const url = "https://jsonplaceholder.typicode.com/posts";
+            const response = await fetch(url + "?_limit=5");
+            const posts = await response.json();
+            mostrar("GET - status " + response.status + " - " + posts.length + " posts", posts);
+        }
+
+        // POST: criando um registro
+        async function criarPost() {
+            const url = "https://jsonplaceholder.typicode.com/posts";
+            const novo = { title: "Aula 16", body: "Fetch API" };
+
+            const response = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(novo)
+            });
+            const criado = await response.json(); // vem com id novo
+            mostrar("POST - status " + response.status + " (Criado)", criado);
+        }
+
+        // DELETE: excluindo um registro
+        async function excluirPost(id) {
+            const url = "https://jsonplaceholder.typicode.com/posts/";
+            const response = await fetch(url + id, {
+                method: "DELETE"
+            });
+            if (response.ok) {
+                mostrar("DELETE - status " + response.status, "Post " + id + " excluído");
+            }
+        }
+
+        // cada botão chama uma função
+        document.querySelector("#listar").addEventListener("click", function () {
+            listarPosts();
+        });
+        document.querySelector("#criar").addEventListener("click", function () {
+            criarPost();
+        });
+        document.querySelector("#excluir").addEventListener("click", function () {
+            excluirPost(1);
+        });
+    </script>
+</body>
+
+</html>

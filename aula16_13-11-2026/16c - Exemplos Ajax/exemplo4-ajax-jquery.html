@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo 4 - Uso de AJAX com jQuery</title>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"
+        integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
+    <script>
+        $(function () {
+            $("#buscar").on("click", function () {
+                const cep = $("#cep").val();
+                const url = "https://viacep.com.br/ws/" + cep + "/json/";
+
+                $.getJSON(url, function (dados) {
+                    $("#cidade").val(dados.localidade);
+                    $("#uf").val(dados.uf);
+                });
+            });
+
+        });
+    </script>
+</head>
+
+<body>
+    <h1>Exemplo 4 - Uso de AJAX com jQuery</h1>
+    <input id="cep" placeholder="CEP">
+    <button id="buscar">Buscar</button>
+
+    <input id="cidade" placeholder="Cidade">
+    <input id="uf" placeholder="UF">
+    <hr>
+    <br>
+    <h4>Exemplos de CEPS</h4>
+    <ul>
+        <li>01001-000 (Praça da Sé)</li>
+        <li>20040-002 (Rua Primeiro de Março)</li>
+        <li>30130-001 (Avenida Afonso Pena)</li>
+        <li>80010-000 (Rua XV de Novembro)</li>
+    </ul>
+
+</body>
+
+</html>

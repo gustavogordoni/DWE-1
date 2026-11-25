@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praticando 3</title>
+    <link rel="stylesheet" href="../assets/bootstrap.css">
+</head>
+
+<body class="container">
+    <h1>Praticando 3 - Manipulações</h1>
+
+    <nav class="d-flex justify-content-between mt-4">
+        <div>
+            <h3>Lado</h3>
+            <div class="input-group mb-3">
+                <button id="ladoEsquerdo" class="btn btn-primary" type="button">Esquerdo</button>
+                <button id="ladoDireito" class="btn btn-outline-primary" type="button">Direito</button>
+            </div>
+        </div>
+
+        <div>
+            <h3>Parágrafos</h3>
+            <button id="p_add" class="btn btn-primary" type="button">Adicionar</button>
+            <button id="p_rem_primeiro" class="btn btn-primary" type="button">Remover primeiro</button>
+            <button id="p_rem_ultimo" class="btn btn-primary" type="button">Remover último</button>
+            <button id="p_rem_todos" class="btn btn-primary" type="button">Remover todos</button>
+        </div>
+
+        <div>
+            <h3>Imagens</h3>
+            <button id="img_add" class="btn btn-primary" type="button">Adicionar</button>
+            <button id="img_rem" class="btn btn-primary" type="button">Remover uma</button>
+            <button id="img_rem_todos" class="btn btn-primary" type="button">Remover todas</button>
+        </div>
+    </nav>
+
+
+    <main class="text-start border-3 p-5">
+    </main>
+
+    <script src="../assets/jquery.min.js"></script>
+
+    <script>
+        $(function () {
+            let idP = 0;
+
+            $("#ladoEsquerdo").on("click", function () {
+                $("main").removeClass("text-end").addClass("text-start");
+
+                $(this).removeClass("btn-outline-primary").addClass("btn-primary");
+                $("#ladoDireito").removeClass("btn-primary").addClass("btn-outline-primary");
+            });
+
+            $("#ladoDireito").on("click", function () {
+                $("main").removeClass("text-start").addClass("text-end");
+
+                $("#ladoEsquerdo").removeClass("btn-primary").addClass("btn-outline-primary");
+                $(this).removeClass("btn-outline-primary").addClass("btn-primary");
+            });
+
+            $("#p_add").on("click", function () {
+                idP++;
+                $("main").append(`<p> #${idP} - Lorem ipsum dolor sit, amet consectetur adipisicing elit.</p>`);
+            });
+
+            $("#p_rem_primeiro").on("click", function () {
+                $("main p").first().remove();
+            });
+
+            $("#p_rem_ultimo").on("click", function () {
+                $("main p").last().remove();
+            });
+
+            $("#p_rem_todos").on("click", function () {
+                $("main p").empty();
+            });
+
+            $("#img_add").on("click", function () {
+                $("main").append(`<img class="img-fluid m-3" width="200px" src="../aula15_06-11-2026/Material de Aula 15c/gatinho.jpg">`);
+            });
+
+            $("#img_rem").on("click", function () {
+                $("main img").last().remove();
+            });
+
+            $("#img_rem_todos").on("click", function () {
+                $("main img").remove();
+            });
+        });
+    </script>
+</body>
+
+</html>

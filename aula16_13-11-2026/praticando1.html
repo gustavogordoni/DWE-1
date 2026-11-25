@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praticando 1 - Mostrar / Esconder</title>
+    <link rel="stylesheet" href="../assets/bootstrap.css">
+</head>
+
+<body class="container">
+    <h1>Praticando 1 - Mostrar/Esconder</h1>
+
+    <nav class="d-flex justify-content-between">
+        <button id="mostrar" class="btn btn-primary">Mostrar</button>
+        <button id="alternar" class="btn btn-primary">Alternar</button>
+        <button id="esconder" class="btn btn-primary">Esconder</button>
+    </nav>
+
+    <div id="div" class="bg-info w-100 text-center p-5 mt-5">
+        <p class="fs-1">Meu DIV</p>
+    </div>
+
+    <script src="../assets/jquery.min.js"></script>
+
+    <script>
+        $(function () {
+            $("#mostrar").on("click", function () {
+                $("#div").show();
+            });
+            $("#esconder").on("click", function () {
+                $("#div").hide();
+            });
+            $("#alternar").on("click", function () {
+                $("#div").toggle(); // alterna
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praticando 3</title>
+    <link rel="stylesheet" href="../assets/bootstrap.css">
+
+    <style>
+        main div {
+            width: 7vw;
+            height: 7vw;
+        }
+
+        #preview {
+            display: none;
+            font-size: 3rem;
+        }
+    </style>
+
+</head>
+
+<body class="container">
+    <h1 class="mb-4"><strong>Praticando 2</strong></h1>
+
+    <main class="d-flex justify-content-around">
+        <div class="caixa border border-3 border-black bg-danger" data-cor="red"></div>
+        <div class="caixa border border-3 border-black bg-success" data-cor="green"></div>
+        <div class="caixa border border-3 border-black bg-primary" data-cor="blue"></div>
+        <div class="caixa border border-3 border-black bg-warning" data-cor="yellow"></div>
+        <div style="background-color: magenta;" class="caixa border border-3 border-black" data-cor="magenta"></div>
+    </main>
+    <br><br>
+
+    <div class="text-center">
+        <button class="btn btn-lg btn-secondary" id="reset">Reset</button>
+    </div>
+
+    <div id="preview" class="text-center mt-5">
+        <p><strong>Preview</strong></p>
+    </div>
+
+    <script src="../assets/jquery.min.js"></script>
+
+    <script>
+        $(function () {
+            let corCaixa;
+            let corAtual = "white";
+
+            $(".caixa").hover(
+                function () {
+                    corCaixa = $(this).data("cor");
+                    $("body").css("background-color", corCaixa)
+
+                    $("#preview").show();
+                },
+                function () {
+                    $("body").css("background-color", corAtual)
+
+                    $("#preview").hide();
+                }
+            );
+
+            $(".caixa").on("click", function () {
+                corAtual = $(this).data("cor");
+                $("body").css("background-color", corCaixa)
+            });
+
+             $("#reset").on("click", function () {
+                $("body").css("background-color", "white")
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 16 - Demonstração: requisição assíncrona</title>
+  <style>
+    body { font-family: Calibri, Arial, sans-serif; font-size: 22px; max-width: 900px; margin: 40px auto; padding: 0 16px; color: #262626; }
+    h1 { font-size: 32px; }
+    button { font-size: 22px; padding: 10px 20px; margin: 6px 6px 6px 0; cursor: pointer; border-radius: 8px; border: 1px solid #888; }
+    #buscar { background: #4E8F2B; color: #fff; border-color: #4E8F2B; }
+    #status { font-weight: bold; margin: 16px 0; }
+    #log { background: #1E1E1E; color: #D4D4D4; font-family: Consolas, monospace; font-size: 20px; padding: 16px; border-radius: 8px; min-height: 160px; white-space: pre-wrap; }
+    .carregando { color: #C55A11; }
+    .ok { color: #4E8F2B; }
+  </style>
+</head>
+<body>
+  <h1>A página não trava durante o fetch</h1>
+
+  <button id="buscar">Buscar (10 s)</button>
+  <button id="clique">Clique em mim</button>
+  <span>Cliques: <strong id="contador">0</strong></span>
+
+  <p id="status">Clique em "Buscar" e, enquanto espera, clique em "Clique em mim".</p>
+  <div id="log"></div>
+
+  <script>
+    // Troque pelo endereço do lento.php na sua hospedagem.
+    // Se esta página estiver na mesma pasta do lento.php, "lento.php" já funciona.
+    const URL_LENTA = "https://epansani.com.br/2026/dwe1/lento.php";
+
+    const btnBuscar = document.querySelector("#buscar");
+    const btnClique = document.querySelector("#clique");
+    const contador  = document.querySelector("#contador");
+    const status    = document.querySelector("#status");
+    const log       = document.querySelector("#log");
+
+    let cliques = 0;
+    let inicio;
+
+    // Escreve no "console" da página e também no Console do DevTools.
+    function escrever(texto) {
+      const segundos = inicio ? ((Date.now() - inicio) / 1000).toFixed(1) : "0.0";
+      const linha = "[" + segundos + " s] " + texto;
+      log.textContent += linha + "\n";
+      console.log(linha);
+    }
+
+    btnClique.addEventListener("click", function () {
+      cliques++;
+      contador.textContent = cliques;
+      if (inicio) escrever("clique " + cliques + " (a página continua respondendo)");
+    });
+
+    btnBuscar.addEventListener("click", function () {
+      log.textContent = "";
+      inicio = Date.now();
+      btnBuscar.disabled = true;
+      status.textContent = "Carregando... (pode clicar no outro botão)";
+      status.className = "carregando";
+
+      escrever("1 - antes do fetch");
+
+      fetch(URL_LENTA)
+        .then(response => response.json())
+        .then(dados => {
+          escrever("2 – dentro do fetch: " + dados.mensagem);
+          status.textContent = "Resposta recebida!";
+          status.className = "ok";
+        })
+        .catch(erro => {
+          escrever("erro: " + erro.message);
+          status.textContent = "Não foi possível falar com o servidor.";
+          status.className = "";
+        })
+        .finally(() => {
+          btnBuscar.disabled = false;
+        });
+
+      escrever("3 - depois do fetch");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exemplo 3 - Uso de AJAX com jQuery</title>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"
+        integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
+    <script>
+        $(function () {
+            $.ajax({
+                url: "https://viacep.com.br/ws/15503110/json/",
+                method: "GET",
+                dataType: "json",
+                success: function (dados) {
+                    console.log(dados.localidade);
+                },
+                error: function () {
+                    console.log("Erro na requisição");
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <h1>Exemplo 3 - Uso de AJAX com jQuery</h1>
+</body>
+
+</html>

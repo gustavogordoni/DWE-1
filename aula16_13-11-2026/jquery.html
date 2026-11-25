@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste</title>
+    <link rel="stylesheet" href="../assets/bootstrap.css">
+</head>
+
+<body class="container">
+    <h1>JQuery</h1>
+
+    <script>
+
+        /*
+        O jQuery possui métodos de detecção do estado do DOM,
+        com eles é possível executar o código apenas quando o
+        DOM estiver pronto.
+        */
+        $(function () {
+            alert("Teste 1");
+        });
+
+        $(document).ready(function () {
+            alert("Hello World!");
+        });
+    </script>
+
+    <script>
+
+        $(document).ready(function () {
+            /* 
+            Selecionando elementos a partir do atributo
+            */
+            // JavaScript puro
+            document.getElementById("demo");
+            // jQuery
+            $("#demo");
+
+            /*
+            Selecionando a partir do tipo do elemento (tag):
+            */
+            // JavaScript puro
+            document.getElementsByTagName("li");
+            // jQuery
+            $("li");
+
+            /*
+            Selecionando a partir da classe
+            */
+            // JavaScript puro
+            document.getElementsByClassName("example");
+            // jQuery
+            $(".example");
+
+            /*
+            Elementos que possuem as duas classes ao mesmo tempo:
+            */
+            // JavaScript puro
+            document.getElementsByClassName("example color");
+            // jQuery
+            $(".example.color");
+
+
+
+
+            /*
+            Eventos
+            */
+            $(seletor).evento(function () {
+                // o que fazer quando o evento acontecer
+            });
+
+            $("#target").click(function () {
+                alert("Clicou no #target!");
+            });
+
+
+
+            /*
+            Manipulação
+            */
+            Método.addClass()
+            $("p").addClass("myClass yourClass");
+
+
+            // get (pegar): retorna o HTML de dentro da div
+            $("div.demo-container").html();
+            // set (colocar): troca todo o conteúdo da div
+            $("div.demo-container")
+                .html("<p>Novo conteúdo. <em>Pode apostar!</em></p>");
+
+
+            $("p").on("mouseover", function () {
+                $(this).css("color", "red");
+            });
+
+
+            // pegando o valor de um atributo
+            const texto = $("#foto").attr("alt");
+            // alterando (ou criando) um atributo
+            $("#foto").attr("alt", "Logo do IFSP");
+            $("#foto").attr("title", "Campus Votuporanga");
+
+
+            $("#foto").attr({
+                alt: "Logo do IFSP",
+                title: "Campus Votuporanga"
+            });
+        });
+    </script>
+
+    <script src="../assets/jquery.min.js"></script>
+</body>
+
+</html>
